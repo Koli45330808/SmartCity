@@ -6,7 +6,6 @@ WORKDIR /app
 
 # Copy Maven project files
 COPY pom.xml .
-COPY .mvn .mvn
 COPY src src
 
 # Build Spring Boot application
