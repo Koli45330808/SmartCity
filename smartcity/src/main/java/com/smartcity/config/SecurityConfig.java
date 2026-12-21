@@ -59,13 +59,14 @@ public class SecurityConfig {
                 ).permitAll()
 
                 .requestMatchers(
-    "/",
-    "/error",
-    "/api/public/**",
-    "/v3/api-docs/**",
-    "/swagger-ui/**",
-    "/swagger-ui.html"
-).permitAll()
+                    "/",
+                    "/error",
+                    "/api/public/**",
+                    "/v3/api-docs/**",
+                    "/swagger-ui/**",
+                    "/swagger-ui.html"
+                ).permitAll()
+
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/wards",
@@ -73,7 +74,11 @@ public class SecurityConfig {
                 ).authenticated()
 
                 .requestMatchers("/api/ai/**")
-                .hasAnyRole("CITIZEN", "MUNICIPAL_ADMIN", "FIELD_OFFICER")
+                .hasAnyRole(
+                    "CITIZEN",
+                    "MUNICIPAL_ADMIN",
+                    "FIELD_OFFICER"
+                )
 
                 .requestMatchers("/api/admin/**")
                 .hasRole("MUNICIPAL_ADMIN")
@@ -105,7 +110,8 @@ public class SecurityConfig {
                 "http://localhost:5173",
                 "http://localhost:5174",
                 "http://127.0.0.1:5173",
-                "http://127.0.0.1:5174"
+                "http://127.0.0.1:5174",
+                "https://smart-city-ten-orpin.vercel.app"
             )
         );
 
