@@ -59,12 +59,13 @@ public class SecurityConfig {
                 ).permitAll()
 
                 .requestMatchers(
-                    "/api/public/**",
-                    "/v3/api-docs/**",
-                    "/swagger-ui/**",
-                    "/swagger-ui.html"
-                ).permitAll()
-
+    "/",
+    "/error",
+    "/api/public/**",
+    "/v3/api-docs/**",
+    "/swagger-ui/**",
+    "/swagger-ui.html"
+).permitAll()
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/wards",
